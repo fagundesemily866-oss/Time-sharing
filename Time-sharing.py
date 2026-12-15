@@ -1,16 +1,25 @@
-clock = int(input("Digite o clock do processador (ms):"))
 
-jobs=[
-    int(input("Digite o tempo do Job 1 (ms):")),
-    int(input("Digite o tempo do Job 2 (ms):"))
+clock = int(input("Digite o clock do processador (ms): "))
+quantidade = int(input("Digite a quantidade de Jobs: "))
 
-]
+jobs = []
+
+for i in range(quantidade):
+    tempo = int(input(f"Digite o tempo do Job {i + 1} (ms): "))
+    jobs.append(tempo)
+
+print("\n===== SIMULAÇÃO TIME-SHARING =====")
 
 while sum(jobs) > 0:
-    for i in range(2):
+    for i in range(quantidade):
         if jobs[i] > 0:
-            tempo = min(clock, jobs[i])
-            print(f"Job {i + 1} executando por {tempo} ms")
-            jobs[i] -=tempo
-        
-    print("Todos os Jobs foram finalizados!")
+            execucao = min(clock, jobs[i])
+
+            print(f"Job {i + 1} executando por {execucao} ms")
+
+            jobs[i] -= execucao
+
+            if jobs[i] == 0:
+                print(f"Job {i + 1} finalizado!")
+
+print("\nTodos os Jobs foram finalizados!")
